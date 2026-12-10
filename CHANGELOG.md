@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The CHANGELOG is powered by [Commitizen](https://commitizen-tools.github.io/commitizen/).
 
+## v2.1.1 (2026-12-10)
+
+### Fix
+
+- lock matplotlib releases with Python 3.14 and 3.15 wheels
+- build the denominator from a Poly as a list of floats
+
 ## v2.1.0 (2026-10-26)
 
 ### Feat
