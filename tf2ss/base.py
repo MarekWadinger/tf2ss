@@ -265,9 +265,7 @@ def controllable_canonical_form(
     if isinstance(denominator, np.ndarray):
         denominator = list(denominator)
     elif isinstance(denominator, sp.Poly):
-        denominator = list(
-            np.array(denominator.all_coeffs(), dtype=np.float64)
-        )
+        denominator = [float(c) for c in denominator.all_coeffs()]
 
     n = len(denominator) - 1  # System order
     if n < 1:
