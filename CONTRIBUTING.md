@@ -141,14 +141,9 @@ uv run pytest -m "not slow"  # Skip slow tests
 
 ### Release Process
 
-1. Update version with commitizen: `cz bump --increment patch|minor|major`
-   This will automatically:
-   - Update version number
-   - Update CHANGELOG.md
-   - Create a git tag
-   - Commit the changes with a standardized message
-2. Push changes and tag: `git push origin main --tags`
-3. GitHub Actions will automatically build and publish to PyPI
+Releases are automatic, so never bump or tag by hand. After CI passes on `main`, [bumpversion.yml](.github/workflows/bumpversion.yml) runs commitizen on the merged commits: `feat:` cuts a minor release, `fix:`, `perf:` and `refactor:` a patch, a breaking change a major, and other types (`docs:`, `ci:`, `chore:`, ...) no release. It pushes the bump commit and `v*` tag to `main` with a deploy key, which the [`main` ruleset](.github/rulesets/main.json) lets through, and creates the GitHub release. The tag push triggers [publish.yml](.github/workflows/publish.yml), which builds the package and publishes it to PyPI with trusted publishing.
+
+One-time setup, by a repo admin with `gh` logged in: `bash scripts/release-setup.sh`. It creates the write deploy key and its `RELEASE_DEPLOY_KEY` secret, creates the `main` ruleset if missing, and removes the old `COMMITIZEN_TOKEN` secret. It is safe to re-run.
 
 ## Development Guidelines
 
